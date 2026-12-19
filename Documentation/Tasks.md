@@ -1,12 +1,12 @@
-# Tasks: dautovic.com & today.dautovic.com
+# Tasks: dautovic.com
 
 | Field | Value |
 | :--- | :--- |
 | **Document Type** | Task Registry & Operational Roadmap |
-| **App Name** | dautovic.com (Main Site & RSS Reader Ecosystem) |
+| **App Name** | dautovic.com |
 | **Current Version** | 1.0.0 |
 | **Status** | Active & Deployed |
-| **Last Updated** | 2026-10-18 |
+| **Last Updated** | 2026-12-18 |
 
 ---
 
@@ -26,6 +26,7 @@
 
 ## 3. Completed Milestones
 
+- [x] **Brand Logo, Favicon & iOS Touch Icon Refresh:** Updated site logo and favicon to modern SVG/PNG brand assets, fixed full-bleed `apple-touch-icon` / `favicon-32x32` sizing, and added root `apple-touch-icon` with cache-buster query for iOS Safari. *(Completed: 2026-11-14)*
 - [x] **Video Publishing & Media Integration in CMS:**
   - **Local Video Upload ("🎞️ My Video"):** Added direct file upload support (`.mp4`, `.webm`, `.mov`) in the Writing Desk. Local video files are processed and embedded as native HTML5 `<video controls playsinline>` with optional captions and instant live preview.
   - **Video URL Embedding ("🎬 Video URL"):** Added automatic video URL detection and conversion for YouTube (`youtube.com` / `youtu.be`), Vimeo, direct MP4 links, and pasted `<iframe>` embed codes.
@@ -80,4 +81,4 @@
 
 ---
 
-*dautovic.com • Tasks • 2026-10-18 • Samir Dautovic*
+*dautovic.com • Tasks • 2026-12-18 • Samir Dautovic*
