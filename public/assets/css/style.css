@@ -434,13 +434,12 @@ a.today-pill-btn:hover,
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 24px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
   position: relative;
 }
 
 .post-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  background-color: var(--bg-subtle);
   border-color: var(--border-strong);
 }
 
@@ -1052,18 +1051,13 @@ a.today-pill-btn:hover,
   background: var(--bg-surface);
   border-radius: var(--radius-md);
   padding: 24px;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
   position: relative;
 }
 
 .post-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
-  border-color: var(--accent);
-}
-
-[data-theme="dark"] .post-card:hover {
-  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--accent);
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
 }
 
 .card-title a {
@@ -1194,13 +1188,12 @@ a.today-pill-btn:hover,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .featured-card-hero:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: var(--shadow-lg);
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
 }
 
 .featured-card-side {
@@ -1214,12 +1207,12 @@ a.today-pill-btn:hover,
   background: var(--bg-surface);
   border-radius: var(--radius-md);
   padding: 18px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .featured-mini-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
 }
 
 /* 6. Literary Article Typography (Editorial extension: Newsreader serif) */
@@ -1270,13 +1263,12 @@ a.today-pill-btn:hover,
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   text-decoration: none;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .post-nav-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: var(--shadow-md);
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
 }
 
 .post-nav-dir {
@@ -1395,13 +1387,12 @@ a.today-pill-btn:hover,
   border-radius: var(--radius-md);
   padding: 16px 18px;
   text-decoration: none;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .contact-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: var(--shadow-sm);
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
 }
 
 .contact-card-icon {
