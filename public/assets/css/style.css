@@ -2076,6 +2076,30 @@ video.story-video {
   line-height: 1.35;
 }
 
+.settings-range-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.settings-range {
+  width: 140px;
+  height: 24px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.settings-range-value {
+  font-size: calc(15px * var(--app-zoom, 1));
+  font-weight: 500;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  min-width: 44px;
+  text-align: right;
+  white-space: nowrap;
+}
+
 .settings-select {
   width: auto;
   max-width: 100%;

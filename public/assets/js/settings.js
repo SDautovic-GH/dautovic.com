@@ -15,7 +15,7 @@
   const DEFAULTS = {
     theme: 'system',        // 'system' | 'light' | 'dark'
     textSize: 'default',    // 'default' | 'comfortable' (Large)
-    appZoom: 100,           // 100..150 step 10
+    appZoom: 100,           // 100..150 step 1
     articleFont: 'serif',   // 'serif' | 'sans'
     readingProgress: 'on',  // 'on' | 'off'
     postsPerPage: 10,       // 10 | 20 | 30
@@ -23,6 +23,12 @@
 
   const phoneQuery = window.matchMedia('(max-width: 900px) and (hover: none), (max-width: 900px) and (pointer: coarse)');
   const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function clampZoom(val) {
+    const num = Math.round(Number(val));
+    if (!Number.isFinite(num)) return DEFAULTS.appZoom;
+    return Math.min(150, Math.max(100, num));
+  }
 
   function loadSettings() {
     try {
@@ -33,7 +39,7 @@
       return {
         theme: ['system', 'light', 'dark'].includes(theme) ? theme : DEFAULTS.theme,
         textSize: Object.prototype.hasOwnProperty.call(TEXT_SCALE_VALUES, parsed.textSize) ? parsed.textSize : DEFAULTS.textSize,
-        appZoom: [100, 110, 120, 130, 140, 150].includes(Number(parsed.appZoom)) ? Number(parsed.appZoom) : DEFAULTS.appZoom,
+        appZoom: parsed.appZoom !== undefined ? clampZoom(parsed.appZoom) : DEFAULTS.appZoom,
         articleFont: ['serif', 'sans'].includes(parsed.articleFont) ? parsed.articleFont : DEFAULTS.articleFont,
         readingProgress: ['on', 'off'].includes(parsed.readingProgress) ? parsed.readingProgress : DEFAULTS.readingProgress,
         postsPerPage: [10, 20, 30].includes(Number(parsed.postsPerPage)) ? Number(parsed.postsPerPage) : DEFAULTS.postsPerPage,
@@ -205,14 +211,10 @@
                       <label for="setting-zoom" class="settings-row-label">App Zoom</label>
                       <span class="settings-row-hint">Scale interface controls and reading copy together.</span>
                     </div>
-                    <select id="setting-zoom" class="settings-select" data-key="appZoom">
-                      <option value="100">100%</option>
-                      <option value="110">110%</option>
-                      <option value="120">120%</option>
-                      <option value="130">130%</option>
-                      <option value="140">140%</option>
-                      <option value="150">150%</option>
-                    </select>
+                    <div class="settings-range-wrap">
+                      <input type="range" id="setting-zoom" class="settings-range" data-key="appZoom" min="100" max="150" step="1" value="100" aria-label="App Zoom percentage">
+                      <span id="setting-zoom-value" class="settings-range-value">100%</span>
+                    </div>
                   </div>
                 </div>
               </section>
@@ -360,6 +362,14 @@
       });
     });
 
+    const zoomInput = dialogEl.querySelector('#setting-zoom');
+    if (zoomInput) {
+      zoomInput.addEventListener('input', (e) => {
+        const val = clampZoom(e.target.value);
+        updateSetting('appZoom', val);
+      });
+    }
+
     dialogEl.querySelector('#settings-reset-btn').addEventListener('click', () => {
       resetSettings();
     });
@@ -382,13 +392,15 @@
   function syncDialogControls() {
     if (!dialogEl) return;
     const themeSel = dialogEl.querySelector('#setting-theme');
-    const zoomSel = dialogEl.querySelector('#setting-zoom');
+    const zoomInput = dialogEl.querySelector('#setting-zoom');
+    const zoomVal = dialogEl.querySelector('#setting-zoom-value');
     const sizeSel = dialogEl.querySelector('#setting-text-size');
     const fontSel = dialogEl.querySelector('#setting-article-font');
     const progSel = dialogEl.querySelector('#setting-progress');
     const perPageSel = dialogEl.querySelector('#setting-posts-per-page');
     if (themeSel) themeSel.value = current.theme;
-    if (zoomSel) zoomSel.value = String(current.appZoom);
+    if (zoomInput) zoomInput.value = String(current.appZoom);
+    if (zoomVal) zoomVal.textContent = `${current.appZoom}%`;
     if (sizeSel) sizeSel.value = current.textSize;
     if (fontSel) fontSel.value = current.articleFont;
     if (progSel) progSel.value = current.readingProgress;
