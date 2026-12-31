@@ -14,7 +14,8 @@
     localStorage.setItem('dautovic-theme', theme);
     updateThemeIcon(theme);
     const meta = document.getElementById('meta-theme-color');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#121826' : '#ffffff');
+    const isPhone = window.matchMedia('(max-width: 900px) and (hover: none), (max-width: 900px) and (pointer: coarse)').matches;
+    if (meta) meta.setAttribute('content', theme === 'dark' ? (isPhone ? '#000000' : '#0a0a0a') : '#ffffff');
   }
 
   function updateThemeIcon(theme) {

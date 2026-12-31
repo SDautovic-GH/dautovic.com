@@ -114,7 +114,8 @@
     const savedTheme = localStorage.getItem('dautovic-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', savedTheme);
     const metaTheme = document.getElementById('meta-theme-color');
-    if (metaTheme) metaTheme.setAttribute('content', savedTheme === 'dark' ? '#121826' : '#ffffff');
+    const isPhone = window.matchMedia('(max-width: 900px) and (hover: none), (max-width: 900px) and (pointer: coarse)').matches;
+    if (metaTheme) metaTheme.setAttribute('content', savedTheme === 'dark' ? (isPhone ? '#000000' : '#0a0a0a') : '#ffffff');
 
     if (themeToggle) {
       themeToggle.addEventListener('click', () => {
@@ -122,7 +123,7 @@
         const next = cur === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem('dautovic-theme', next);
-        if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#121826' : '#ffffff');
+        if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? (isPhone ? '#000000' : '#0a0a0a') : '#ffffff');
       });
     }
 

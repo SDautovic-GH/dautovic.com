@@ -28,7 +28,8 @@
       const theme = savedTheme || (prefersDark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
       const meta = document.getElementById('meta-theme-color');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#121826' : '#ffffff');
+      const isPhone = window.matchMedia('(max-width: 900px) and (hover: none), (max-width: 900px) and (pointer: coarse)').matches;
+      if (meta) meta.setAttribute('content', theme === 'dark' ? (isPhone ? '#000000' : '#0a0a0a') : '#ffffff');
     })();
   </script>
 </head>
@@ -166,7 +167,8 @@
         document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem('dautovic-theme', next);
         updateThemeIcon(next);
-        if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#121826' : '#ffffff');
+        const isPhone = window.matchMedia('(max-width: 900px) and (hover: none), (max-width: 900px) and (pointer: coarse)').matches;
+        if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? (isPhone ? '#000000' : '#0a0a0a') : '#ffffff');
       });
     }
 
