@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261231">
 </head>
 <body>
 
@@ -46,8 +46,8 @@
     <div id="page-loader" style="text-align:center;padding:40px;color:var(--text-muted)">Loading…</div>
 
     <div id="page-content" style="display:none;">
-      <h1 id="page-title" class="article-title" style="margin-bottom:24px;"></h1>
-      <div id="page-body" class="article-body"></div>
+      <h1 id="page-title" class="page-heading" style="margin-bottom:20px;"></h1>
+      <div id="page-body" class="page-body"></div>
     </div>
   </main>
 
@@ -103,7 +103,7 @@
       }
 
       try {
-        const res = await fetch('/data/pages.json');
+        const res = await fetch('/data/pages.json?v=20261231');
         const pages = await res.json();
         const page = pages.find(p => p.slug === slug);
         if (page) {
