@@ -92,58 +92,60 @@
 
     featuredSection.innerHTML = `
       <div class="featured-header">
-        <span class="featured-badge">Featured Writing</span>
-        <span style="font-size:0.85rem;color:var(--text-muted)">Selected stories from the archive</span>
+        <h2 class="featured-badge">Featured Writing</h2>
+        <span style="font-size:calc(14px * var(--app-zoom, 1));color:var(--text-muted)">Selected stories from the archive</span>
       </div>
       <div class="featured-grid">
         <article class="featured-card-hero">
-          <div>
-            <div class="card-meta">
-              <span class="card-cat">${escapeHtml(cat1)}</span>
-              <span class="meta-dot">•</span>
-              <time datetime="${p1.date}">${formatDate(p1.date)}</time>
-            </div>
-            <h2 class="card-title" style="font-size:1.6rem;margin-bottom:12px;">
-              <a href="/post.html?slug=${encodeURIComponent(p1.slug)}">${escapeHtml(p1.title)}</a>
-            </h2>
-            <p class="card-excerpt" style="font-size:1.02rem;line-height:1.65;margin-bottom:20px;">${escapeHtml(p1.excerpt || '')}</p>
+          <div class="card-meta">
+            <span class="card-cat">${escapeHtml(cat1)}</span>
+            <span class="meta-dot">•</span>
+            <time datetime="${p1.date}">${formatDate(p1.date)}</time>
           </div>
+          <h3 class="card-title" style="font-size:calc(22px * var(--title-scale, 1) * var(--app-zoom, 1));margin-bottom:10px;">
+            <a href="/post.html?slug=${encodeURIComponent(p1.slug)}">${escapeHtml(p1.title)}</a>
+          </h3>
+          <p class="card-excerpt" style="margin-bottom:18px;">${escapeHtml(p1.excerpt || '')}</p>
           <div class="card-footer">
             <span class="card-readtime">${p1.readTime || '3 min read'}</span>
-            <a href="/post.html?slug=${encodeURIComponent(p1.slug)}" class="read-link" style="font-size:0.92rem;">
+            <a href="/post.html?slug=${encodeURIComponent(p1.slug)}" class="read-link">
               Read featured story <span>→</span>
             </a>
           </div>
         </article>
         <div class="featured-card-side">
           <article class="featured-mini-card">
-            <div class="card-meta" style="margin-bottom:6px;">
-              <span class="card-cat">${escapeHtml(cat2)}</span>
-              <span class="meta-dot">•</span>
-              <span class="card-readtime">${p2.readTime || '2 min read'}</span>
+            <div>
+              <div class="card-meta" style="margin-bottom:8px;">
+                <span class="card-cat">${escapeHtml(cat2)}</span>
+                <span class="meta-dot">•</span>
+                <time datetime="${p2.date}">${formatDate(p2.date)}</time>
+              </div>
+              <h3 class="card-title" style="font-size:calc(18px * var(--title-scale, 1) * var(--app-zoom, 1));margin-bottom:8px;">
+                <a href="/post.html?slug=${encodeURIComponent(p2.slug)}">${escapeHtml(p2.title)}</a>
+              </h3>
+              <p class="card-excerpt" style="font-size:calc(15px * var(--app-zoom, 1));margin-bottom:14px;">${escapeHtml(p2.excerpt || '')}</p>
             </div>
-            <h3 class="card-title" style="font-size:1.15rem;margin-bottom:8px;">
-              <a href="/post.html?slug=${encodeURIComponent(p2.slug)}">${escapeHtml(p2.title)}</a>
-            </h3>
-            <p class="card-excerpt" style="font-size:0.88rem;margin-bottom:10px;">${escapeHtml(p2.excerpt || '')}</p>
-            <div class="card-footer" style="padding-top:6px;border-top:none;">
-              <time datetime="${p2.date}" style="font-size:0.78rem;color:var(--text-muted);">${formatDate(p2.date)}</time>
-              <a href="/post.html?slug=${encodeURIComponent(p2.slug)}" class="read-link" style="font-size:0.82rem;">Read →</a>
+            <div class="card-footer">
+              <span class="card-readtime">${p2.readTime || '2 min read'}</span>
+              <a href="/post.html?slug=${encodeURIComponent(p2.slug)}" class="read-link">Read <span>→</span></a>
             </div>
           </article>
           <article class="featured-mini-card">
-            <div class="card-meta" style="margin-bottom:6px;">
-              <span class="card-cat">${escapeHtml(cat3)}</span>
-              <span class="meta-dot">•</span>
-              <span class="card-readtime">${p3.readTime || '2 min read'}</span>
+            <div>
+              <div class="card-meta" style="margin-bottom:8px;">
+                <span class="card-cat">${escapeHtml(cat3)}</span>
+                <span class="meta-dot">•</span>
+                <time datetime="${p3.date}">${formatDate(p3.date)}</time>
+              </div>
+              <h3 class="card-title" style="font-size:calc(18px * var(--title-scale, 1) * var(--app-zoom, 1));margin-bottom:8px;">
+                <a href="/post.html?slug=${encodeURIComponent(p3.slug)}">${escapeHtml(p3.title)}</a>
+              </h3>
+              <p class="card-excerpt" style="font-size:calc(15px * var(--app-zoom, 1));margin-bottom:14px;">${escapeHtml(p3.excerpt || '')}</p>
             </div>
-            <h3 class="card-title" style="font-size:1.15rem;margin-bottom:8px;">
-              <a href="/post.html?slug=${encodeURIComponent(p3.slug)}">${escapeHtml(p3.title)}</a>
-            </h3>
-            <p class="card-excerpt" style="font-size:0.88rem;margin-bottom:10px;">${escapeHtml(p3.excerpt || '')}</p>
-            <div class="card-footer" style="padding-top:6px;border-top:none;">
-              <time datetime="${p3.date}" style="font-size:0.78rem;color:var(--text-muted);">${formatDate(p3.date)}</time>
-              <a href="/post.html?slug=${encodeURIComponent(p3.slug)}" class="read-link" style="font-size:0.82rem;">Read →</a>
+            <div class="card-footer">
+              <span class="card-readtime">${p3.readTime || '2 min read'}</span>
+              <a href="/post.html?slug=${encodeURIComponent(p3.slug)}" class="read-link">Read <span>→</span></a>
             </div>
           </article>
         </div>
