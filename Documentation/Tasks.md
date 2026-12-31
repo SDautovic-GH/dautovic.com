@@ -26,6 +26,7 @@
 
 ## 3. Completed Milestones
 
+- [x] **Responsive Two-Pane Settings Dialog:** Added shared master-detail `<dialog>` (`settings.js` + `style.css`) across all 7 public pages with desktop 2-pane layout and narrow/phone 2-level drill-down — Appearance (Theme, App Zoom), Font Size & Text (Font Size, Article Font), Reading Experience (Reading Progress Bar, Stories Per Page), and Shortcuts & Data (keyboard shortcuts, RSS feed, Reset). *(Completed: 2026-12-31)*
 - [x] **Global Personal Design System Alignment:** Aligned [style.css](../public/assets/css/style.css), `meta-theme-color` sync (`app.js`, `post.html`, `contact.html`), and `AGENTS.md` with the global `personal-design-system` baseline — neutral `#0a0a0a` desktop / `#000000` mobile OLED dark palette, `#4d7cc7` accent / `#2f71e3` primary button tokens, Apple HIG Dynamic Type scaling with `16px` inputs, 1x vs HiDPI rendering rules, flat borderless pill buttons, progressive `appearance: base-select` native `<select>` styling, zero `!important`, zero underlines, Title Case labels, and exact device-scoped media queries. *(Completed: 2026-12-31)*
 - [x] **Brand Logo, Favicon & iOS Touch Icon Refresh:** Updated site logo and favicon to modern SVG/PNG brand assets, fixed full-bleed `apple-touch-icon` / `favicon-32x32` sizing, and added root `apple-touch-icon` with cache-buster query for iOS Safari. *(Completed: 2026-11-14)*
 - [x] **Video Publishing & Media Integration in CMS:**

@@ -46,7 +46,15 @@
   let currentCategory = 'all';
   let searchQuery = '';
   let currentPage = 1;
-  const postsPerPage = 10;
+  let postsPerPage = (window.DautovicSettings && window.DautovicSettings.get().postsPerPage) || 10;
+
+  window.addEventListener('dautovic:settings-change', (e) => {
+    if (e.detail && e.detail.postsPerPage && e.detail.postsPerPage !== postsPerPage) {
+      postsPerPage = e.detail.postsPerPage;
+      currentPage = 1;
+      renderPosts();
+    }
+  });
 
   // DOM Elements
   const postsContainer = document.getElementById('posts-container');
