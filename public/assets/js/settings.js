@@ -8,15 +8,13 @@
   const THEME_KEY = 'dautovic-theme';
 
   const TEXT_SCALE_VALUES = {
-    compact: 0.8824,
     default: 1,
     comfortable: 1.1176,
-    large: 1.2353,
   };
 
   const DEFAULTS = {
     theme: 'system',        // 'system' | 'light' | 'dark'
-    textSize: 'default',    // 'compact' | 'default' | 'comfortable' | 'large'
+    textSize: 'default',    // 'default' | 'comfortable' (Large)
     appZoom: 100,           // 100..150 step 10
     articleFont: 'serif',   // 'serif' | 'sans'
     readingProgress: 'on',  // 'on' | 'off'
@@ -230,10 +228,8 @@
                       <span class="settings-row-hint">Scales headlines and body text anchored at 17px default.</span>
                     </div>
                     <select id="setting-text-size" class="settings-select" data-key="textSize">
-                      <option value="compact">Compact</option>
                       <option value="default">Default</option>
                       <option value="comfortable">Large</option>
-                      <option value="large">XL</option>
                     </select>
                   </div>
                   <div class="settings-row">
