@@ -19,7 +19,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261231">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261231b">
 </head>
 <body>
 
@@ -49,6 +49,11 @@
   </header>
 
   <main class="container" style="padding-top:30px;padding-bottom:60px;">
+    <a href="/" class="back-link">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span>Back to Home</span>
+    </a>
+
     <h1 class="page-heading">Story Archive</h1>
     <p class="page-subheading">Chronological index of all published notes, discoveries, and articles.</p>
 
@@ -57,6 +62,11 @@
       <div style="text-align:center;padding:40px;color:var(--text-muted)">Loading archive…</div>
     </div>
   </main>
+
+  <button id="back-to-top" class="back-to-top-btn" type="button" aria-label="Back to top">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    <span>Top</span>
+  </button>
 
   <footer class="site-footer">
     <div class="container">
@@ -161,6 +171,19 @@
 
     function escapeHtml(str) {
       return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    const backToTopBtn = document.getElementById('back-to-top');
+    if (backToTopBtn) {
+      const toggleBackToTop = () => {
+        backToTopBtn.classList.toggle('visible', window.scrollY > 320);
+      };
+      window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      toggleBackToTop();
+      backToTopBtn.addEventListener('click', () => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
     }
 
     loadArchive();
