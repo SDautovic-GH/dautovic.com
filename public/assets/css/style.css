@@ -662,16 +662,34 @@ a.today-pill-btn:hover,
   margin: 1.4em 0;
 }
 
+/* Shared Page Headings */
+.page-heading {
+  font-size: calc(27px * var(--title-scale, 1) * var(--app-zoom, 1));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.page-subheading {
+  font-size: calc(16px * var(--app-zoom, 1));
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  line-height: 1.55;
+}
+
 /* Archive Timeline */
 .archive-year-group {
   margin-bottom: 40px;
+  scroll-margin-top: 84px;
 }
 
 .archive-year-title {
   font-size: calc(20px * var(--app-zoom, 1));
   font-weight: 700;
   color: var(--accent);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   border-bottom: 1px solid var(--border);
   padding-bottom: 8px;
 }
@@ -684,14 +702,30 @@ a.today-pill-btn:hover,
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--border);
+  gap: 16px;
+  padding: 10px 10px;
+  margin: 0 -10px;
+  border-radius: var(--radius-sm);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.15s ease;
+}
+
+.archive-item:hover {
+  background-color: var(--bg-subtle);
+}
+
+.archive-item a {
+  min-width: 0;
+  flex: 1;
 }
 
 .archive-date {
   font-size: calc(13px * var(--app-zoom, 1));
   color: var(--text-muted);
-  min-width: 90px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Pagination */
