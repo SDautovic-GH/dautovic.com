@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Document Type** | Product Requirements Document (PRD) & Technical Spec |
 | **App Name** | dautovic.com |
-| **App Version** | 1.0.0 |
+| **App Version** | v.2026.12.31.1 |
 | **PRD Revision** | v1.0 |
 | **Date** | 2026-10-18 |
 | **Author** | Samir Dautovic |

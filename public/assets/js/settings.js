@@ -4,6 +4,7 @@
    ========================================================================== */
 
 (function () {
+  const APP_VERSION = 'v.2026.12.31.1';
   const STORAGE_KEY = 'dautovic-settings';
   const THEME_KEY = 'dautovic-theme';
 
@@ -186,7 +187,7 @@
                 </button>
               </div>
 
-              <div class="settings-version">dautovic.com · v1.1</div>
+              <div class="settings-version">dautovic.com · ${APP_VERSION}</div>
             </nav>
 
             <div class="settings-detail">

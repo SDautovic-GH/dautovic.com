@@ -4,9 +4,9 @@
 | :--- | :--- |
 | **Document Type** | Task Registry & Operational Roadmap |
 | **App Name** | dautovic.com |
-| **Current Version** | 1.0.0 |
+| **Current Version** | v.2026.12.31.1 |
 | **Status** | Active & Deployed |
-| **Last Updated** | 2026-12-18 |
+| **Last Updated** | 2026-12-31 |
 
 ---
 
