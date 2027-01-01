@@ -282,13 +282,16 @@ a.today-pill-btn:hover,
   background: var(--ghost-bg);
   border: none;
   cursor: pointer;
-  padding: 7px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   color: var(--text-main);
-  opacity: 0.8;
+  opacity: 0.85;
   border-radius: var(--radius-full);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   transition: background 0.15s, opacity 0.15s;
 }
 
@@ -789,14 +792,18 @@ a.today-pill-btn:hover,
   }
   .brand-group {
     gap: 8px;
-    flex-shrink: 0;
+    min-width: 0;
+    flex-shrink: 1;
   }
   .brand-logo {
     width: 32px;
     height: 32px;
   }
+  .brand-text {
+    min-width: 0;
+  }
   .brand-text h1 {
-    font-size: clamp(20px, 5.9vw, 24px);
+    font-size: clamp(19px, 5.4vw, 23px);
     line-height: 1.1;
   }
   .brand-tagline {
@@ -805,6 +812,7 @@ a.today-pill-btn:hover,
   }
   .site-nav {
     gap: 10px;
+    min-width: 0;
     flex-shrink: 0;
   }
   /* On mobile, Brand name/logo links to Home, so hide redundant Home link */
@@ -825,7 +833,9 @@ a.today-pill-btn:hover,
     height: 10px;
   }
   .theme-toggle-btn {
-    padding: 6px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
     flex-shrink: 0;
   }
   .hero-title {
@@ -842,7 +852,7 @@ a.today-pill-btn:hover,
   }
 }
 
-@media (max-width: 420px) and (hover: none), (max-width: 420px) and (pointer: coarse) {
+@media (max-width: 460px) and (hover: none), (max-width: 460px) and (pointer: coarse) {
   .brand-tagline {
     display: none;
   }
