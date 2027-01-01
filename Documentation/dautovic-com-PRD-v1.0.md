@@ -36,6 +36,9 @@
 | 2026-10-18 | Strict Origin Referrer Rule in Google Cloud Console | Modern browsers (Safari, Chrome) send only `https://today.dautovic.com` without a trailing slash under `strict-origin-when-cross-origin`. Adding both bare origin and wildcard paths ensures valid API key handshake. | Locked |
 | 2026-10-18 | Editorial CSS Design System with Dark/Light Mode | Clean typography-first layout with curated squircle logo frame, responsive side-by-side author portrait, and dynamic theme-color meta synchronization for iOS Safari. | Locked |
 | 2026-10-18 | Commit-First Cross-Platform Sync Scripts | Matches `ScriptLibrary` and `RSSReader` operational standards: local edits are always committed before pulling or rebasing, preventing work loss or hidden stashes. | Locked |
+| 2026-12-31 | Global `personal-design-system` Alignment | Standardizes `#0a0a0a` desktop / `#000000` mobile OLED dark palette, Apple HIG Dynamic Type, flat borderless pill buttons, zero `!important`, zero underlines, calm neutral hover lifts, and device-scoped media queries. Keeps `Newsreader` serif on long-form `.article-body` copy while using system sans on static About pages. | Locked |
+| 2026-12-31 | Shared Two-Pane `<dialog>` Settings Architecture | Consolidates Theme, App Zoom (`100%–160%` 1%-step slider), Font Size (`Default` / `Large`), Article Font, Reading Progress Bar, Stories Per Page, and Shortcuts/Data into `settings.js`, removing the redundant header theme toggle button. | Locked |
+| 2026-12-31 | Date-Based Versioning (`v.YYYY.MM.DD.N`) | Replaces semver with date-based versions (starting `v.2026.12.31.1`, current `v.2026.12.31.2`) synced across Settings, cache-busting query strings, PRD, and `Tasks.md`. | Locked |
 
 ---
 
@@ -123,6 +126,14 @@ Repository synchronization mirrors the standards of `ScriptLibrary` and `RSSRead
 
 ## 8. What's New by Version
 
+### Version v.2026.12.31.2 (Settings Dialog, Design System Alignment & Full-Site Polish — 2026-12-31)
+- **Date-Based Versioning:** Adopted `v.YYYY.MM.DD.N` versioning (`v.2026.12.31.1` → `v.2026.12.31.2`), synced across `public/assets/js/settings.js`, HTML cache-busting query strings, PRD, and `Tasks.md`.
+- **Responsive Two-Pane Settings Dialog (`settings.js`):** Added a shared master-detail `<dialog>` across all 7 public pages (desktop 2-pane, narrow/phone 2-level drill-down) with Appearance (Theme, 1%-step App Zoom slider `100%–160%` with live readout), Font Size & Text (`Default` / `Large`, Article Font), Reading Experience (Progress Bar, Stories Per Page), and Shortcuts & Data (keyboard shortcuts, RSS feed, Reset).
+- **Header Cleanup & Alignment:** Removed the redundant header theme toggle button on public pages and tightened `.header-inner` (`padding-block`) so desktop and mobile headers/Settings button align flush with body content.
+- **Global `personal-design-system` Alignment:** Updated `style.css`, `meta-theme-color` sync (`app.js`, `post.html`, `contact.html`), and `AGENTS.md` to `#0a0a0a` desktop / `#000000` mobile OLED dark tokens, Apple HIG Dynamic Type with `16px` inputs, flat borderless pill buttons, progressive native `<select>` styling, zero `!important`, zero underlines, and exact device-scoped media queries.
+- **Public Pages Polish:** Refined hero image seam, featured card layout, metadata rhythm, category chip fade, and calm neutral card hover lifts; synced themes across Archive, Links, and About; switched static About copy to system sans; fixed Contact pill button; added `Back to Home` link and floating `Top` button on `archive.html`; busted CSS/JSON caches.
+- **Repository Workflow:** Documented the always-commit-and-push rule in `AGENTS.md`.
+
 ### Version 1.1.0 (Links Directory & Home Deduplication — 2026-10-22)
 - **Home Stream Deduplication:** Dynamically excluded the 3 Featured Writing articles from repeating in the stream directly below on the homepage.
 - **Self-Hosted Directory Icons Standard:** Removed all external third-party favicon crawler dependencies (`google.com/s2/favicons`) across `/links.html`.
@@ -143,4 +154,4 @@ Repository synchronization mirrors the standards of `ScriptLibrary` and `RSSRead
 
 ---
 
-*dautovic.com • PRD • v1.0 • 2026-10-18 • Samir Dautovic*
+*dautovic.com • PRD • v1.0 • v.2026.12.31.2 • 2026-12-31 • Samir Dautovic*

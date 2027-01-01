@@ -26,8 +26,18 @@
 
 ## 3. Completed Milestones
 
-- [x] **Responsive Two-Pane Settings Dialog:** Added shared master-detail `<dialog>` (`settings.js` + `style.css`) across all 7 public pages with desktop 2-pane layout and narrow/phone 2-level drill-down — Appearance (Theme, App Zoom), Font Size & Text (Font Size, Article Font), Reading Experience (Reading Progress Bar, Stories Per Page), and Shortcuts & Data (keyboard shortcuts, RSS feed, Reset). *(Completed: 2026-12-31)*
-- [x] **Global Personal Design System Alignment:** Aligned [style.css](../public/assets/css/style.css), `meta-theme-color` sync (`app.js`, `post.html`, `contact.html`), and `AGENTS.md` with the global `personal-design-system` baseline — neutral `#0a0a0a` desktop / `#000000` mobile OLED dark palette, `#4d7cc7` accent / `#2f71e3` primary button tokens, Apple HIG Dynamic Type scaling with `16px` inputs, 1x vs HiDPI rendering rules, flat borderless pill buttons, progressive `appearance: base-select` native `<select>` styling, zero `!important`, zero underlines, Title Case labels, and exact device-scoped media queries. *(Completed: 2026-12-31)*
+- [x] **Date-Based Versioning Adoption (`v.2026.12.31.2`):** Switched app and docs from semver to `v.YYYY.MM.DD.N` date-based versioning, synced across `public/assets/js/settings.js`, HTML cache-busting query strings, [dautovic-com-PRD-v1.0.md](dautovic-com-PRD-v1.0.md), and `Tasks.md`. *(Completed: 2026-12-31)*
+- [x] **Responsive Two-Pane Settings Dialog & Header Cleanup:** Added shared master-detail `<dialog>` (`settings.js` + `style.css`) across all 7 public pages with desktop 2-pane layout and narrow/phone 2-level drill-down:
+  - **Appearance:** Theme selector and 1%-step App Zoom range slider (`100%–160%`) with live percentage readout.
+  - **Font Size & Text:** Simplified Font Size to `Default` and `Large` (removed Compact and XL), plus Article Font toggle.
+  - **Reading Experience:** Reading Progress Bar and Stories Per Page options.
+  - **Shortcuts & Data:** Keyboard shortcuts reference, RSS feed link, and Reset button.
+  - **Header Alignment:** Removed redundant header theme toggle button on public pages and tightened `.header-inner` (`padding-block`) so desktop and mobile headers/Settings button stay flush with body content. *(Completed: 2026-12-31)*
+- [x] **Public Pages Polish (Home, Archive, Links, About, Contact):**
+  - Polished hero image seam, featured card layout, metadata rhythm, category chip fade, and calm neutral surface-lift hover states.
+  - Synced theme across Archive, Links, and About pages; switched static About page to system sans; fixed Contact pill button; busted CSS/JSON caches.
+  - Added `Back to Home` link and floating `Top` button on `archive.html`. *(Completed: 2026-12-31)*
+- [x] **Global Personal Design System Alignment & Repo Workflow:** Aligned [style.css](../public/assets/css/style.css), `meta-theme-color` sync (`app.js`, `post.html`, `contact.html`), and `AGENTS.md` with the global `personal-design-system` baseline — neutral `#0a0a0a` desktop / `#000000` mobile OLED dark palette, `#4d7cc7` accent / `#2f71e3` primary button tokens, Apple HIG Dynamic Type scaling with `16px` inputs, 1x vs HiDPI rendering rules, flat borderless pill buttons, progressive `appearance: base-select` native `<select>` styling, zero `!important`, zero underlines, Title Case labels, and exact device-scoped media queries. Documented the always-commit-and-push rule in `AGENTS.md`. *(Completed: 2026-12-31)*
 - [x] **Brand Logo, Favicon & iOS Touch Icon Refresh:** Updated site logo and favicon to modern SVG/PNG brand assets, fixed full-bleed `apple-touch-icon` / `favicon-32x32` sizing, and added root `apple-touch-icon` with cache-buster query for iOS Safari. *(Completed: 2026-11-14)*
 - [x] **Video Publishing & Media Integration in CMS:**
   - **Local Video Upload ("🎞️ My Video"):** Added direct file upload support (`.mp4`, `.webm`, `.mov`) in the Writing Desk. Local video files are processed and embedded as native HTML5 `<video controls playsinline>` with optional captions and instant live preview.
@@ -83,4 +93,4 @@
 
 ---
 
-*dautovic.com • Tasks • 2026-12-18 • Samir Dautovic*
+*dautovic.com • Tasks • 2026-12-31 • Samir Dautovic*
