@@ -198,6 +198,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .brand-logo {
@@ -242,6 +243,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 18px;
+  margin-inline-start: auto;
 }
 
 .nav-link {
@@ -792,8 +794,7 @@ a.today-pill-btn:hover,
   }
   .brand-group {
     gap: 8px;
-    min-width: 0;
-    flex-shrink: 1;
+    flex-shrink: 0;
   }
   .brand-logo {
     width: 32px;
@@ -852,12 +853,41 @@ a.today-pill-btn:hover,
   }
 }
 
+@media (max-width: 560px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand actions"
+      "nav   nav";
+    align-items: center;
+    row-gap: 10px;
+    column-gap: 12px;
+    padding-block: 10px 11px;
+  }
+  .brand-group {
+    grid-area: brand;
+    min-width: 0;
+  }
+  .brand-group > a {
+    min-width: 0;
+  }
+  .header-actions {
+    grid-area: actions;
+    justify-self: end;
+  }
+  .site-nav {
+    grid-area: nav;
+    margin-inline-start: 0;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+}
+
 @media (max-width: 460px) and (hover: none), (max-width: 460px) and (pointer: coarse) {
   .brand-tagline {
     display: none;
-  }
-  .site-nav {
-    gap: 8px;
   }
 }
 
@@ -1797,9 +1827,6 @@ video.story-video {
 @media (max-width: 900px) and (hover: none), (max-width: 900px) and (pointer: coarse) {
   .header-actions {
     gap: 6px;
-  }
-  .site-nav {
-    gap: 8px;
   }
 }
 

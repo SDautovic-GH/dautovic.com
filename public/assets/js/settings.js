@@ -4,7 +4,7 @@
    ========================================================================== */
 
 (function () {
-  const APP_VERSION = 'v.2026.12.31.2';
+  const APP_VERSION = 'v.2026.12.31.3';
   const STORAGE_KEY = 'dautovic-settings';
   const THEME_KEY = 'dautovic-theme';
 
