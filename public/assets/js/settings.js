@@ -4,7 +4,7 @@
    ========================================================================== */
 
 (function () {
-  const APP_VERSION = 'v.2026.12.31.1';
+  const APP_VERSION = 'v.2026.12.31.2';
   const STORAGE_KEY = 'dautovic-settings';
   const THEME_KEY = 'dautovic-theme';
 
@@ -16,7 +16,7 @@
   const DEFAULTS = {
     theme: 'system',        // 'system' | 'light' | 'dark'
     textSize: 'default',    // 'default' | 'comfortable' (Large)
-    appZoom: 100,           // 100..150 step 1
+    appZoom: 100,           // 100..160 step 1
     articleFont: 'serif',   // 'serif' | 'sans'
     readingProgress: 'on',  // 'on' | 'off'
     postsPerPage: 10,       // 10 | 20 | 30
@@ -28,7 +28,7 @@
   function clampZoom(val) {
     const num = Math.round(Number(val));
     if (!Number.isFinite(num)) return DEFAULTS.appZoom;
-    return Math.min(150, Math.max(100, num));
+    return Math.min(160, Math.max(100, num));
   }
 
   function loadSettings() {
@@ -213,7 +213,7 @@
                       <span class="settings-row-hint">Scale interface controls and reading copy together.</span>
                     </div>
                     <div class="settings-range-wrap">
-                      <input type="range" id="setting-zoom" class="settings-range" data-key="appZoom" min="100" max="150" step="1" value="100" aria-label="App Zoom percentage">
+                      <input type="range" id="setting-zoom" class="settings-range" data-key="appZoom" min="100" max="160" step="1" value="100" aria-label="App Zoom percentage">
                       <span id="setting-zoom-value" class="settings-range-value">100%</span>
                     </div>
                   </div>
